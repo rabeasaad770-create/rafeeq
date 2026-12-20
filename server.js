@@ -10,7 +10,7 @@ import rateLimit from "express-rate-limit";
 dotenv.config();
 const app = express();
 app.use(express.json({ limit: "12mb" }));
-const publicDir = path.resolve(".");
+const publicDir = path.resolve("public");
 app.use((req, res, next) => {
   if (["/server.js", "/package.json", "/README.md", "/.gitignore"].includes(req.path)) {
     return res.sendStatus(404);
