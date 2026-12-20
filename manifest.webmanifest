@@ -1,0 +1,11 @@
+{
+  "name": "رفيق — مساعدك الشخصي",
+  "short_name": "رفيق",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b1c",
+  "theme_color": "#10102d",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}

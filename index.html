@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10102d">
+  <meta name="description" content="رفيقك الشخصي لتنظيم المهام والمشاريع والقرارات">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>رفيق — مساعدك الشخصي</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-orb"></div><div><b>رفيق</b><small>مساعدك الشخصي</small></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home">⌂ <span>الرئيسية</span></button>
+        <button class="nav-item" data-page="chat">✧ <span>اتكلم مع رفيق</span></button>
+        <button class="nav-item" data-page="tasks">▣ <span>المهام</span></button>
+        <button class="nav-item" data-page="calendar">▦ <span>التقويم</span></button>
+        <button class="nav-item" data-page="projects">◇ <span>المشاريع</span></button>
+        <button class="nav-item" data-page="decisions">◎ <span>القرارات</span></button>
+        <button class="nav-item" data-page="purchases">⌑ <span>المشتريات</span></button>
+        <button class="nav-item" data-page="notes">✎ <span>الملاحظات</span></button>
+        <button class="nav-item" data-page="memory">◉ <span>ذاكرتي</span></button>
+      </nav>
+      <div class="sidebar-foot">بياناتك محفوظة على جهازك</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">صباح الخير 👋</h1></div>
+        <div class="top-actions">
+          <button class="trend-trigger" id="trendTrigger" title="اهتماماتي وترينداتي" aria-label="اهتماماتي وترينداتي">✦<i id="trendDot"></i></button>
+          <button class="avatar" title="المساعد رفيق">ر</button>
+        </div>
+      </header>
+
+      <section id="page-home" class="page active">
+        <div class="welcome panel">
+          <div class="welcome-copy">
+            <span class="pill">مساحتك الشخصية</span>
+            <h2>أهلاً بيك، نرتّب يومك سوا؟</h2>
+            <p>خلينا نمسك المهم الأول، من غير زحمة ولا ضغط.</p>
+            <button class="primary" data-action="new-task">＋ أضف مهمة</button>
+          </div>
+          <div class="assistant-orb"><div class="orb-core"></div><span class="orb-ring"></span></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat panel"><span>مهام النهارده</span><strong id="todayCount">0</strong><small>المطلوب متابعته اليوم</small></article>
+          <article class="stat panel"><span>المهام المكتملة</span><strong id="doneCount">0</strong><small>إنجازاتك المسجلة</small></article>
+          <article class="stat panel"><span>المهام المتأخرة</span><strong id="overdueCount">0</strong><small>تحتاج مراجعة</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel">
+            <div class="section-head"><div><span class="eyebrow">الأولوية الآن</span><h3>مهام اليوم</h3></div><button class="text-btn" data-page-link="tasks">عرض الكل</button></div>
+            <div id="homeTasks" class="task-list empty">لسه مفيش مهام. نبدأ بإضافة أول مهمة؟</div>
+          </article>
+          <article class="panel companion">
+            <span class="eyebrow">رفيق بيقولك</span>
+            <h3>خلّي البداية بسيطة</h3>
+            <p id="companionText">سجّل أهم حاجة شاغلة بالك، ونرتبها خطوة خطوة.</p>
+            <button class="secondary" data-page-link="notes">اكتب ملاحظة</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="page-chat" class="page">
+        <div class="section-head"><div><span class="eyebrow">صاحبك اللي بيفكر معاك</span><h2>اتكلم مع رفيق</h2></div><span class="pill">المحادثة محلية في النسخة دي</span></div>
+        <div class="chat-layout panel">
+          <div class="chat-intro"><div class="chat-orb"></div><div><b>أنا معاك، قولّي اللي في دماغك.</b><small>أقدر أفهم طلبات المهام البسيطة وأعرضها عليك للموافقة قبل الحفظ.</small></div></div>
+          <div id="chatMessages" class="chat-messages"><div class="bubble assistant">يا أهلاً بيك ❤️<br>قولّي محتاج تعمل إيه، أو إيه اللي شاغل بالك. ولو طلبت مني أسجل حاجة، هعرضها عليك الأول قبل ما أحفظها.</div></div>
+          <form id="chatForm" class="chat-compose">
+            <button type="button" id="voiceBtn" class="voice-btn" title="إدخال صوتي">🎙</button>
+            <input id="chatInput" autocomplete="off" placeholder="اكتب لرفيق هنا..." aria-label="رسالتك لرفيق">
+            <button class="send-btn" type="submit" aria-label="إرسال">➤</button>
+          </form>
+          <p class="chat-hint">مهم: دي نسخة أولية بفهم محلي محدود، مش متصلة بعد بنموذج ذكاء اصطناعي خارجي.</p>
+        </div>
+      </section>
+
+      <section id="page-tasks" class="page">
+        <div class="section-head"><div><span class="eyebrow">خطط ونفّذ</span><h2>المهام</h2></div><button class="primary" data-action="new-task">＋ مهمة جديدة</button></div>
+        <div class="filters panel">
+          <button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="open">غير المكتملة</button><button class="filter" data-filter="done">المكتملة</button><button class="filter" data-filter="overdue">المتأخرة</button>
+        </div>
+        <div id="allTasks" class="task-list panel empty">مفيش مهام مسجلة لسه.</div>
+      </section>
+
+      <section id="page-calendar" class="page">
+        <div class="section-head"><div><span class="eyebrow">نظرة زمنية</span><h2>التقويم</h2></div><button class="primary" data-action="new-task">＋ مهمة</button></div>
+        <div class="panel"><div class="calendar-head"><button id="prevMonth">‹</button><h3 id="monthTitle"></h3><button id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
+        <div class="panel"><h3 id="selectedDateTitle">مهام اليوم المحدد</h3><div id="calendarTasks" class="task-list empty">اختار يوم من التقويم.</div></div>
+      </section>
+
+      <section id="page-projects" class="page">
+        <div class="section-head"><div><span class="eyebrow">شغلك وأفكارك</span><h2>المشاريع</h2></div><button class="primary" data-action="new-project">＋ مشروع</button></div>
+        <div id="projectsList" class="cards-grid"></div>
+      </section>
+
+      <section id="page-decisions" class="page">
+        <div class="section-head"><div><span class="eyebrow">فكّر قبل ما تحسم</span><h2>مركز القرارات</h2></div><button class="primary" data-action="new-decision">＋ قرار</button></div>
+        <div id="decisionsList" class="cards-grid"></div>
+      </section>
+
+      <section id="page-purchases" class="page">
+        <div class="section-head"><div><span class="eyebrow">تابع احتياجاتك</span><h2>المشتريات</h2></div><button class="primary" data-action="new-purchase">＋ منتج</button></div>
+        <div id="purchasesList" class="cards-grid"></div>
+        <p class="notice">ملاحظة: النسخة الأولى تسجل المنتجات وميزانيتك المستهدفة محلياً. جلب الأسعار الحية ومقارنتها بمصادر المتاجر مرحلة لاحقة، ولن نعرض أسعاراً وهمية.</p>
+      </section>
+
+      <section id="page-notes" class="page">
+        <div class="section-head"><div><span class="eyebrow">أفكارك في مكان واحد</span><h2>الملاحظات</h2></div><button class="primary" data-action="new-note">＋ ملاحظة</button></div>
+        <div id="notesList" class="cards-grid"></div>
+      </section>
+      <section id="page-memory" class="page">
+        <div class="section-head"><div><span class="eyebrow">معلومات تختار حفظها</span><h2>ذاكرتي</h2></div><button class="primary" data-action="new-memory">＋ معلومة</button></div>
+        <div class="panel sync-panel"><h3>مزامنة مشفّرة بين أجهزتك</h3><p>بياناتك تُشفّر على جهازك قبل إرسالها. استخدم نفس البريد وكلمة المرور على كل جهاز. لا تحفظ كلمة المرور داخل التطبيق.</p><div class="form-grid"><label>البريد الإلكتروني<input id="syncEmail" type="email" autocomplete="username" placeholder="name@example.com"></label><label>كلمة مرور التشفير (12 حرفًا على الأقل)<input id="syncPassword" type="password" autocomplete="current-password" minlength="12" placeholder="كلمة مرور قوية تحفظها أنت"></label></div><div class="button-row"><button class="primary" id="syncRegister">إنشاء حساب مزامنة</button><button class="secondary" id="syncLogin">دخول ومزامنة</button><button class="secondary" id="syncNow" disabled>مزامنة الآن</button></div><small id="syncStatus" role="status">لم يتم تسجيل الدخول. بياناتك الحالية محفوظة محليًا فقط.</small><button class="text-btn" id="syncLogout" type="button">تسجيل الخروج من هذا الجهاز</button></div><div class="notice">الذاكرة هنا تحت سيطرتك: لا تُضاف معلومة تلقائياً من المحادثة. راجعها وعدّلها أو احذفها وقت ما تحب.</div>
+        <div id="memoryList" class="cards-grid"></div>
+      </section>
+      <footer>رفيق · نسخة أولية قابلة للتطوير <span>بياناتك محلية، والمزامنة اختيارية ومشفّرة</span></footer>
+    </main>
+  </div>
+
+  <dialog id="trendsDialog" class="trends-dialog">
+    <div class="modal-head"><div><span class="eyebrow">على مقاس اهتماماتك</span><h2>ترينداتي ✦</h2></div><button class="close" id="closeTrends" aria-label="إغلاق">×</button></div>
+    <p class="trends-subtitle">اختار المواضيع اللي تحب رفيق يتابعها، وهتظهر لك تحديثاتها في المساحة الصغيرة دي من غير ما تزحم الشاشة.</p>
+    <form id="interestForm" class="interest-form">
+      <label for="interestInput">أضف اهتمام جديد</label>
+      <div class="interest-entry"><input id="interestInput" maxlength="45" placeholder="مثلاً: الذكاء الاصطناعي، CNC، سامسونج..."><button class="primary" type="submit">إضافة</button></div>
+    </form>
+    <div id="interestChips" class="interest-chips"><span class="empty-interests">لسه ما أضفتش اهتمامات.</span></div>
+    <div class="trends-divider"></div>
+    <div class="section-head trends-feed-head"><div><span class="eyebrow">ملخصك الشخصي</span><h3>القديم والجديد مع بعض</h3></div><button class="secondary" id="refreshTrends">↻ تحديث</button></div>
+    <div class="trends-counts"><span id="trendUnreadCount">0 جديد</span><span id="trendTotalCount">0 محفوظ</span><span class="tiny-status">لا حذف تلقائي</span></div>
+    <div class="trend-filters" role="group" aria-label="تصفية التريندات">
+      <button type="button" class="trend-filter active" data-trend-filter="all">الكل</button>
+      <button type="button" class="trend-filter" data-trend-filter="unread">الجديد</button>
+      <button type="button" class="trend-filter" data-trend-filter="read">المقروء</button>
+    </div>
+    <div id="trendsFeed" class="trends-feed"><div class="trend-empty">لما نربط مصدر الأخبار، هتظهر التحديثات هنا. أي تريند جديد هيتضاف جنب القديم، ومش هيتحذف غير لما تشيله بنفسك.</div></div>
+    <p class="trends-footnote">الأيقونة ✦ هتفضل صغيرة في الشريط العلوي. افتحها وقت ما تحب.</p>
+  </dialog>
+
+  <dialog id="editor">
+    <form method="dialog" id="editorForm">
+      <div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">إضافة</span><h2 id="modalTitle">عنصر جديد</h2></div><button class="close" value="cancel" aria-label="إغلاق">×</button></div>
+      <div id="formFields"></div>
+      <div class="modal-actions"><button class="secondary" value="cancel">إلغاء</button><button class="primary" id="saveBtn" value="default">حفظ</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <span class="eyebrow">مراجعة قبل التنفيذ</span><h2 id="confirmTitle">تأكيد الإجراء</h2><p id="confirmText"></p>
+      <div class="modal-actions"><button class="secondary" value="cancel">تراجع</button><button class="primary" id="confirmYes" value="default">أوافق</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
